@@ -1,0 +1,34 @@
+.footer {
+    width: 100%;
+    padding: 30px 8vw;
+    background-color: #1a1a1a;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer p {
+    font-family: var(--font-montserrat);
+    color: #c9c9d4;
+    font-size: 0.85rem;
+}
+
+.social {
+    display: flex;
+    gap: 20px;
+}
+
+.social a {
+    font-family: var(--font-montserrat);
+    color: #f9f6ed;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: 0.2s;
+}
+
+.social a:hover {
+    color: #e8846b;
+}

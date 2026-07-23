@@ -1,0 +1,146 @@
+.container {
+    background-color: #1a1a1a;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20vh 8vw 8vh;
+    position: relative;
+}
+
+.numberWrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.numberShadow {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: var(--font-archivo-black);
+    font-size: clamp(6rem, 18vw, 11rem);
+    color: #99b6d0;
+    line-height: 1;
+    z-index: 0;
+}
+
+.number {
+    position: relative;
+    font-family: var(--font-archivo-black);
+    font-size: clamp(6rem, 18vw, 11rem);
+    color: #f9f6ed;
+    line-height: 1;
+    z-index: 1;
+}
+
+.label {
+    font-family: var(--font-montserrat);
+    font-weight: 700;
+    color: #99b6d0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+}
+
+.title {
+    font-family: var(--font-archivo-black);
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    color: #f9f6ed;
+    text-transform: uppercase;
+    line-height: 1.05;
+    letter-spacing: -1px;
+}
+
+.highlight {
+    color: #d96f55;
+}
+
+.text {
+    font-family: var(--font-montserrat);
+    color: #b8b8b8;
+    font-size: 1.05rem;
+    max-width: 440px;
+    margin: 20px 0 40px;
+    line-height: 1.6;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #99b6d0;
+    color: #1a1a1a;
+    padding: 16px 34px;
+    text-decoration: none;
+    font-family: var(--font-archivo-black);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 3px solid #99b6d0;
+    transition: all 0.2s ease;
+}
+
+.button span {
+    transition: transform 0.2s ease;
+}
+
+.button:hover {
+    background-color: transparent;
+    color: #99b6d0;
+}
+
+.button:hover span {
+    transform: translateX(6px);
+}
+
+/* ===== MARQUEE ===== */
+.marquee {
+    width: 100%;
+    background-color: #d96f55;
+    overflow: hidden;
+    padding: 14px 0;
+    border-top: 3px solid #f9f6ed;
+}
+
+.marqueeTrack {
+    display: flex;
+    width: max-content;
+    animation: scroll 22s linear infinite;
+}
+
+.marqueeTrack span {
+    font-family: var(--font-archivo-black);
+    font-size: 1.1rem;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-right: 10px;
+}
+
+@keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .hero {
+        padding: 22vh 8vw 8vh;
+    }
+
+    .numberShadow,
+    .number {
+        font-size: clamp(4rem, 22vw, 7rem);
+    }
+}

@@ -1,0 +1,36 @@
+.about {
+    width: 100%;
+    padding: 100px 8vw;
+    display: flex;
+    justify-content: center;
+    background-color: #fff;
+}
+
+.textBlock {
+    max-width: 700px;
+    text-align: center;
+}
+
+.label {
+    font-family: var(--font-montserrat);
+    font-weight: 600;
+    color: #99b6d0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+}
+
+.textBlock h2 {
+    font-family: var(--font-bebas-neue);
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: #2b2d42;
+    margin: 16px 0 24px;
+    line-height: 1.1;
+}
+
+.textBlock p {
+    font-family: var(--font-montserrat);
+    font-size: 1.05rem;
+    color: #5c5c5c;
+    line-height: 1.7;
+}
