@@ -24,7 +24,7 @@ const projects = [
     title: "Site com Navegação Simples",
     description: "Site simples com navegação intuitiva.",
     image: "/img/saboritaliano2.png",
-    link: "https://sabor-italiano-6kq2sx1se-bruna-savellis-projects.vercel.app",
+    link: "https://sabor-italiano-snowy.vercel.app/",
   },
   {
     id: 4,
@@ -55,7 +55,7 @@ export default function Home() {
       <Header />
 
       <section className={styles.hero}>
-        <div className={styles.left}>
+        <div className={styles.heroContent}>
           <h1>
             GOSTOU DO
             <br />
@@ -63,25 +63,12 @@ export default function Home() {
           </h1>
 
           <p className={styles.subtitle}>
-            Transformo ideias em produtos digitais rápidos, bonitos e
-            funcionais.
+            Transformo ideias em produtos digitais rápidos, bonitos e funcionais.
           </p>
 
           <a href="/pages/contato" className={styles.cta}>
             Vamos conversar <span>→</span>
           </a>
-        </div>
-
-        <div className={styles.right}>
-          <div className={styles.imageFrame}>
-            <Image
-              src="/img/bruna.jpeg"
-              alt="Imagem de Bruna Savelli"
-              className={styles.heroImage}
-              fill
-              priority
-            />
-          </div>
         </div>
       </section>
 
@@ -163,10 +150,6 @@ export default function Home() {
             <a href="https://linkedin.com/in/brunasavelli" target="_blank" rel="noopener noreferrer" className={styles.infoItem}>
               <span className={styles.infoLabel}>LinkedIn</span>
               <span className={styles.infoValue}>@brunasavelli</span>
-            </a>
-            <a href="https://instagram.com/brunasavellii" target="_blank" rel="noopener noreferrer" className={styles.infoItem}>
-              <span className={styles.infoLabel}>Instagram</span>
-              <span className={styles.infoValue}>@brunasavellii</span>
             </a>
             <a href="https://tiktok.com/@brunasavelli" target="_blank" rel="noopener noreferrer" className={styles.infoItem}>
               <span className={styles.infoLabel}>Tiktok</span>
