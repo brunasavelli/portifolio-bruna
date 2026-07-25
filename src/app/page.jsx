@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import styles from "./page.module.css";
 import Header from "@/components/Header/Header.jsx";
 import Footer from "@/components/Footer/Footer.jsx";
@@ -8,48 +11,68 @@ const projects = [
   {
     id: 1,
     title: "Landing Page Simples",
-    description: "Breve descrição do que o projeto resolve.",
+    description: "1 página, design limpo, responsivo, botão para WhatsApp, formulário de contato, SEO básico, até 5 seções.",
+    price: "R$600 a R$900",
+    time : "1 a 3 dias",
     image: "/img/bruna.jpeg",
     link: "https://seuprojeto.com",
   },
   {
     id: 2,
     title: "Landing Page Complexa",
-    description: "Breve descrição do que o projeto resolve.",
+    description: "Tudo do pacote de Landing Page Simples + animações, design personalizado, integração com API ou formulário, FAQ, Depoimentos, Google Maps, mais seções.",
+    price: "R$1.000 a R$1.800",
+    time : "4 a 7 dias",
     image: "/img/bruna.jpeg",
     link: "https://seuprojeto2.com",
   },
   {
     id: 3,
     title: "Site com Navegação Simples",
-    description: "Site simples com navegação intuitiva.",
+    description: "Até 5 páginas, menu, formulário, responsivo, SEO básico.",
+    price: "R$1.500 a R$2.500",
+    time : "1 a 3 dias",
     image: "/img/saboritaliano2.png",
     link: "https://sabor-italiano-snowy.vercel.app/",
   },
   {
     id: 4,
     title: "Site com Design Simples",
-    description: "Breve descrição do que o projeto resolve.",
+    description: "Tudo do pacote de Site com Navegação simples + identidade visual mais elaborada, componentes, pequenas animações, otimização de performance.",
+    price: "R$2.000 a R$3.500",
+    time : "1 a 3 dias",
     image: "/img/bruna.jpeg",
     link: "https://seuprojeto2.com",
   },
   {
     id: 5,
     title: "Site com Design Avançado",
-    description: "Breve descrição do que o projeto resolve.",
-    image: "/img/bruna.jpeg",
-    link: "https://seuprojeto2.com",
-  },
-  {
-    id: 6,
-    title: "Landing Page Complexa",
-    description: "Breve descrição do que o projeto resolve.",
+    description: "UI/UX personalizada, animações com Framer Motion, efeitos modernos, transições, otimização, SEO, formulário, integração com APIs, painel administrativo (opcional).",
+    price: "A partir de R$3.500",
+    time : "1 a 3 dias",
     image: "/img/bruna.jpeg",
     link: "https://seuprojeto2.com",
   },
 ];
 
 export default function Home() {
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  useEffect(() => {
+    document.body.style.overflow = selectedProject ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [selectedProject]);
+
+  useEffect(() => {
+    function handleEsc(event) {
+      if (event.key === "Escape") setSelectedProject(null);
+    }
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, []);
+
   return (
     <div className={styles.container}>
       <Header />
@@ -77,7 +100,6 @@ export default function Home() {
           <span>
             DISPONÍVEL PARA PROJETOS ✦ DESENVOLVEDORA FULLSTACK ✦ VAMOS CRIAR ALGO JUNTOS ✦
           </span>
-
           <span>
             DISPONÍVEL PARA PROJETOS ✦ DESENVOLVEDORA FULLSTACK ✦ VAMOS CRIAR ALGO JUNTOS ✦
           </span>
@@ -87,7 +109,6 @@ export default function Home() {
       <section className={styles.projects}>
         <div className={styles.projectsHeader}>
           <span className={styles.label}>Portfólio</span>
-
           <h2>
             CATÁLOGO DE
             <br />
@@ -97,11 +118,10 @@ export default function Home() {
 
         <div className={styles.grid}>
           {projects.map((project, index) => (
-            <a
+            <button
               key={project.id}
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
+              type="button"
+              onClick={() => setSelectedProject(project)}
               className={styles.card}
             >
               <span className={styles.index}>
@@ -119,14 +139,11 @@ export default function Home() {
 
               <div className={styles.content}>
                 <h3>{project.title}</h3>
-
-                <p>{project.description}</p>
-
                 <span className={styles.linkText}>
-                  Ver projeto <span>→</span>
+                  Ver detalhes <span>→</span>
                 </span>
               </div>
-            </a>
+            </button>
           ))}
         </div>
       </section>
@@ -166,6 +183,64 @@ export default function Home() {
       </section>
 
       <Footer />
+
+      {selectedProject && (
+        <div
+          className={styles.modalOverlay}
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className={styles.modal}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className={styles.modalHeaderBar}>
+              <span className={styles.modalHeaderLabel}>Detalhes do projeto</span>
+              <button
+                type="button"
+                className={styles.modalClose}
+                onClick={() => setSelectedProject(null)}
+                aria-label="Fechar"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className={styles.modalContent}>
+              <div className={styles.modalTopRow}>
+                <span className={styles.modalIndex}>
+                  {String(
+                    projects.findIndex((p) => p.id === selectedProject.id) + 1
+                  ).padStart(2, "0")}
+                </span>
+                <span className={styles.label}>Projeto</span>
+              </div>
+
+              <h3>{selectedProject.title}</h3>
+              <p>{selectedProject.description}</p>
+
+              <div className={styles.modalMeta}>
+                <div className={styles.metaItem}>
+                  <span className={styles.metaLabel}>Investimento</span>
+                  <span className={styles.metaValue}>{selectedProject.price}</span>
+                </div>
+                <div className={styles.metaItem}>
+                  <span className={styles.metaLabel}>Prazo</span>
+                  <span className={styles.metaValue}>{selectedProject.time}</span>
+                </div>
+              </div>
+
+              <a
+                href={selectedProject.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.modalCta}
+              >
+                Ver exemplo <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
