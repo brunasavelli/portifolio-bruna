@@ -44,8 +44,8 @@ export default function Header() {
 
                 <div className={styles.links}>
                     <ul>
-                        <li><Link href="/">Início</Link></li>
-                        <li><Link href="/pages/sobre">Sobre Mim</Link></li>
+                        <li><Link href="/">Portifólio</Link></li>
+                        <li><Link href="/pages/catalogo">Catálogo</Link></li>
                         <li><Link href="/pages/contato">Contato</Link></li>
                     </ul>
                 </div>
@@ -64,8 +64,8 @@ export default function Header() {
 
             <div className={`${styles.mobileMenu} ${isMenuOpen ? styles.mobileMenuOpen : ""}`}>
                 <ul>
-                    <li><Link href="/" onClick={closeMenu}>Início</Link></li>
-                    <li><Link href="/pages/sobre" onClick={closeMenu}>Sobre Mim</Link></li>
+                    <li><Link href="/" onClick={closeMenu}>Portifólio</Link></li>
+                    <li><Link href="/pages/catalogo" onClick={closeMenu}>Catálogo</Link></li>
                     <li><Link href="/pages/contato" onClick={closeMenu}>Contato</Link></li>
                 </ul>
             </div>
