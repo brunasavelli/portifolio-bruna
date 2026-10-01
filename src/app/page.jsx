@@ -41,13 +41,13 @@ const timeline = [
 
 // TODO: troque pelos seus projetos reais (imagem, link e tags)
 const projects = [
-  // {
-  //   title: "Nome do Projeto 1",
-  //   description: "Breve descrição do problema que o projeto resolve e seu papel nele.",
-  //   image: "/img/projeto1.jpg",
-  //   tags: ["Next.js", "PostgreSQL"],
-  //   link: "#",
-  // },
+  {
+    title: "Site Starbucks",
+    description: "Um site inspirado na experiência digital da StarbuckS. O projeto conta com uma interface visual inspirada na identidade da marca, com foco em UI/UX e experiência do usuário.",
+    image: "/img/lp-starbucks.png",
+    tags: ["Next.js"],
+    link: "https://lp-cafe-umber.vercel.app/",
+  },
   // {
   //   title: "Nome do Projeto 2",
   //   description: "Breve descrição do problema que o projeto resolve e seu papel nele.",
@@ -55,19 +55,19 @@ const projects = [
   //   tags: ["React", "Node.js"],
   //   link: "#",
   // },
-  {
-    title: "ClockID",
-    description: "Sistema de controle de ponto eletrônico para empresas. Tive grande participação no desenvolvimento e na publicação do aplicativo, site e backend.",
-    image: "/img/logoClockId.png",
-    tags: ["Expo GO", "Next.js", "Firebase", "Node.js"],
-    link: "https://clockid-web--sistemapontos-clockid.us-central1.hosted.app/registro",
-  },
+  // {
+  //   title: "ClockID",
+  //   description: "Sistema de controle de ponto eletrônico para empresas. Tive grande participação no desenvolvimento e na publicação do aplicativo, site e backend.",
+  //   image: "/img/logoClockId.png",
+  //   tags: ["Expo GO", "Next.js", "Firebase", "Node.js"],
+  //   link: "https://clockid-web--sistemapontos-clockid.us-central1.hosted.app/registro",
+  // },
 ];
 
 const socials = [
-  { label: "GitHub", href: "#" },
-  { label: "LinkedIn", href: "#" },
-  { label: "Instagram", href: "#" },
+  { label: "GitHub", href: "https://github.com/brunasavelli" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/brunasavelli" },
+  { label: "Instagram", href: "https://www.instagram.com/brunasavellii/" },
 ];
 
 export default function Sobre() {
@@ -77,7 +77,7 @@ export default function Sobre() {
 
       <section className={styles.hero}>
         <div className={styles.heroContent}>
-          <h1>OI, EU SOU
+          <h1>EU SOU
             <br />
             <span className={styles.highlight}>BRUNA SAVELLI</span>
           </h1>
@@ -103,6 +103,8 @@ export default function Sobre() {
                 key={s.label}
                 href={s.href}
                 className={styles.socialLink}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 {s.label}
               </a>
@@ -173,6 +175,7 @@ export default function Sobre() {
             <a
               key={project.title}
               href={project.link}
+              target="_blank"
               className={styles.projectCard}
             >
               <div className={styles.projectImageWrap}>

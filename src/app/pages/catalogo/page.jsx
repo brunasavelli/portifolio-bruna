@@ -23,7 +23,7 @@ const projects = [
         description: "Tudo do pacote de Landing Page Simples + animações, design personalizado, integração com API ou formulário, FAQ, Depoimentos, Google Maps, mais seções.",
         price: "R$1.000 a R$1.800",
         time: "4 a 7 dias",
-        image: "/img/lp-cafe.png",
+        image: "/img/lp-starbucks.png",
         link: "https://lp-cafe-umber.vercel.app/",
     },
     {
@@ -32,7 +32,7 @@ const projects = [
         description: "Até 5 páginas, menu, formulário, responsivo, SEO básico.",
         price: "R$1.500 a R$2.500",
         time: "1 a 3 dias",
-        image: "/img/saboritaliano2.png",
+        image: "/img/sns-saborItaliano.png",
         link: "https://sabor-italiano-snowy.vercel.app/",
     },
     {

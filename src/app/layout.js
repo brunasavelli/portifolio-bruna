@@ -1,4 +1,5 @@
 import { Montserrat, Archivo_Black, Bebas_Neue } from "next/font/google";
+import WhatsAppButton from "@/components/WhatsAppButton/WhatsAppButton.jsx";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -33,7 +34,10 @@ export default function RootLayout({ children }) {
             suppressHydrationWarning
             className={`${montserrat.variable} ${archivo_black.variable} ${bebas_neue.variable}`}
         >
-            <body>{children}</body>
+            <body>
+                {children}
+                <WhatsAppButton />
+            </body>
         </html>
     );
 }
