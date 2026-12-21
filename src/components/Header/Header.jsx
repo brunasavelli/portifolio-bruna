@@ -45,7 +45,7 @@ export default function Header() {
                 <div className={styles.links}>
                     <ul>
                         <li><Link href="/">Portifólio</Link></li>
-                        <li><Link href="/pages/catalogo">Catálogo</Link></li>
+                        <li><Link href="/pages/catalogo">Projetos</Link></li>
                         <li><Link href="/pages/contato">Contato</Link></li>
                     </ul>
                 </div>
